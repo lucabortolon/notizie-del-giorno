@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notizie del Giorno · Archivio</title>
+<meta name="description" content="Il quotidiano che ogni mattina riassume le notizie più importanti del giorno prima, dall'Italia e dal mondo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/stile.css">
+</head>
+<body>
+<div class="pagina">
+  <header class="testata">
+    <div class="sopra"><span>Archivio</span><span>Italia · Mondo</span></div>
+    <h1>Notizie del Giorno</h1>
+    <div class="data">Ogni mattina le notizie più importanti di ieri</div>
+  </header>
+
+  <div class="strumenti">
+    <input id="cerca" type="search" placeholder="Cerca per data o titolo…" aria-label="Cerca nell'archivio">
+    <span class="conta" id="conta" aria-live="polite"></span>
+  </div>
+
+  <main id="archivio"><p class="vuoto">Caricamento…</p></main>
+</div>
+<script src="assets/anima.js"></script>
+<script>
+const mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let edizioni = [];
+
+function disegna(filtro) {
+  const q = filtro.trim().toLowerCase();
+  const lista = edizioni.filter(e => !q || (e.data + ' ' + e.titolo + ' ' + e.apertura).toLowerCase().includes(q));
+  document.getElementById('conta').textContent = lista.length + (lista.length === 1 ? ' edizione' : ' edizioni');
+  const box = document.getElementById('archivio');
+  if (!lista.length) { box.innerHTML = '<p class="vuoto">' + (edizioni.length ? 'Nessuna edizione trovata.' : 'Il primo numero uscirà domattina alle 6:00.') + '</p>'; return; }
+  let html = '', meseCorrente = '';
+  for (const e of lista) {
+    const [a, m] = e.data.split('-');
+    const mese = mesi[+m - 1] + ' ' + a;
+    if (mese !== meseCorrente) {
+      if (meseCorrente) html += '</div>';
+      html += '<h2 class="mese anima">' + mese + '</h2><div class="griglia">';
+      meseCorrente = mese;
+    }
+    html += '<a class="scheda anima" href="edizioni/' + esc(e.data) + '.html"><span class="giorno">' + esc(e.titolo) + '</span><h3>' + esc(e.apertura) + '</h3></a>';
+  }
+  box.innerHTML = html + '</div>';
+  animaTutto();
+}
+
+fetch('edizioni/indice.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : [])
+  .catch(() => [])
+  .then(d => { edizioni = d.sort((x, y) => y.data.localeCompare(x.data)); disegna(''); });
+document.getElementById('cerca').addEventListener('input', e => disegna(e.target.value));
+</script>
+</body>
+</html>

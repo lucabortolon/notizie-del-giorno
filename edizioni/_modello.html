@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- MODELLO per la routine: copia questo file in edizioni/AAAA-MM-GG.html e sostituisci i segnaposto {{...}} ({{AAAA-MM-GG}} = data dell'edizione).
+     Mantieni classi e struttura: stile e animazioni vengono da ../assets/. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notizie del Giorno · {{DATA_ESTESA}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/stile.css">
+</head>
+<body>
+<div class="pagina">
+  <header class="testata">
+    <div class="sopra"><a href="../index.html">← Archivio</a><span>Italia · Mondo</span></div>
+    <h1>Notizie del Giorno</h1>
+    <div class="data">{{DATA_ESTESA}}</div>
+  </header>
+  <div class="azioni">
+    <a class="bottone" href="{{AAAA-MM-GG}}.pdf" download>Scarica PDF</a>
+    <a class="bottone" href="../index.html">Tutte le edizioni</a>
+  </div>
+
+  <main>
+    <section class="sezione prima">
+      <h2>Prima pagina</h2>
+      <div class="colonne">
+        <article class="notizia anima">
+          <h3>{{TITOLO}}</h3>
+          <p>{{SINTESI}}</p>
+          <div class="fonti">Fonti: <a href="{{URL}}">{{TESTATA}}</a>, <a href="{{URL}}">{{TESTATA}}</a></div>
+        </article>
+        <!-- altre notizie... -->
+      </div>
+    </section>
+
+    <!-- Ripeti <section class="sezione"> per: Italia, Mondo, Economia e mercati, Scienza e tecnologia, Sport -->
+
+    <section class="sezione">
+      <h2>In breve</h2>
+      <ul class="breve">
+        <li class="anima">{{NOTIZIA_FLASH}} <span class="fonti">(<a href="{{URL}}">{{TESTATA}}</a>)</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="piede">Tutte le notizie sono verificate su fonti giornalistiche e istituzionali affidabili.</footer>
+</div>
+<script src="../assets/anima.js"></script>
+</body>
+</html>
